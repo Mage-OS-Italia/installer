@@ -211,6 +211,17 @@
       <main class="main">${demoBanner()}<div class="card" id="panel"></div></main>`;
     renderSide();
     renderStep();
+    fitDemoBanner();
+  }
+
+  /** Il banner demo è fisso in alto: lo spazio sopra la pagina segue la sua altezza reale (su mobile va a capo). */
+  let bannerObs;
+  function fitDemoBanner() {
+    const b = root.querySelector('.demo-banner');
+    if (!b) return;
+    const set = () => document.documentElement.style.setProperty('--demo-h', `${b.offsetHeight}px`);
+    set();
+    if (window.ResizeObserver) { bannerObs?.disconnect(); bannerObs = new ResizeObserver(set); bannerObs.observe(b); }
   }
 
   function renderSide() {
